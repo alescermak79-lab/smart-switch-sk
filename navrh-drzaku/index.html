@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Držák na míru</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#1f6fb8;--n:#0f2a4a;--l:#e8f1fa;--o:#f26322;--g:#51627a;--r:#c9d6e4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--n);font:16px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:900}h2{font-size:clamp(25px,3.4vw,34px);line-height:1.1;font-weight:900}h3{font-size:18px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+a{color:var(--b)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--o);color:#fff;font-weight:700;cursor:pointer;background:#c94a0f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:#fff;padding:12px max(5vw,16px)}.top div{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.top b{font-size:20px}.top span{font-size:14px;color:var(--g)}
+.hero{border:1px solid var(--r);border-radius:18px;overflow:hidden}.hero .in>p{max-width:60ch;margin-top:10px;font-size:18px}
+.tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#fff;color:var(--n);border-radius:18px;overflow:hidden}
+.stage{background:var(--l);display:flex;flex-direction:column;position:relative}
+#c{flex:1;min-height:330px;touch-action:pan-y;cursor:grab}#c{position:relative}#c canvas{position:absolute;inset:0}
+.stage p{font-size:14px;padding:0 18px 8px;margin:0;max-width:none;color:var(--g)}
+.price{background:var(--n);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.price strong{font-size:32px;line-height:1.1}.price span{font-size:14px}
+form{padding:20px;display:grid;gap:16px}fieldset{border:0;margin:0;padding:0}legend,.lb{font-weight:700;padding:0;margin-bottom:6px;display:block}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--r);border-radius:9px;padding:9px 11px;background:#fff}textarea{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seg label{position:relative;border:1.5px solid var(--r);border-radius:10px;padding:8px 4px;text-align:center;font-size:14px;cursor:pointer;min-height:76px}
+.seg input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}.seg svg{display:block;margin:0 auto 4px;width:36px;height:36px}.seg label:has(:checked){border-color:var(--b);background:var(--l);font-weight:700}.seg label:has(:focus-visible){outline:3px solid var(--o)}
+.dim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dim label{font-size:14px;color:var(--g)}.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px;color:var(--g)}
+.hint{font-size:14px;color:var(--g)}.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--b)}
+[hidden]{display:none!important}#hotovo{background:var(--l);border-radius:12px;padding:16px;display:grid;gap:10px}#hotovo pre{white-space:pre-wrap;font:14px/1.5 Roboto,Arial,sans-serif;margin:0;background:#fff;padding:12px;border-radius:8px}
+.err{color:#b3261e;font-size:14px;font-weight:500}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}#c{min-height:270px}}@media(max-width:430px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}form{padding:16px}}
+</style>
+<section class="hero"><div class="in">
+<div class="tool"><div class="stage"><div id="c" role="img" aria-label="Otočný 3D návrh držáku"></div><p id="info"></p><p>Tažením návrh otočíte. Světlý obrys je vaše zařízení. Přesný tvar potvrdíme před tiskem.</p>
+<div class="price" aria-live="polite"><div><span id="cl">Cena návrhu i tisku s DPH za kus</span><br><strong id="cena"></strong></div><span id="cd"></span></div></div>
+<form id="f" novalidate>
+<div><label class="lb" for="popis">Co má držák držet a kam ho připevníte?</label><textarea id="popis" maxlength="1000"></textarea><p class="hint" id="roz">Napište i rozměry, třeba „120 × 80 × 25 mm“, a my je vyplníme.</p></div>
+<fieldset><legend>Tvar</legend><div class="seg">
+<label><input type="radio" name="t" id="t-kapsa" value="kapsa"><svg viewBox="0 0 36 36" fill="none" stroke="#1f6fb8" stroke-width="3" stroke-linejoin="round"><path d="M7 4h22v28H7zM7 18h22"/></svg>Kapsa</label>
+<label><input type="radio" name="t" id="t-uhel" value="uhel"><svg viewBox="0 0 36 36" fill="none" stroke="#1f6fb8" stroke-width="4" stroke-linejoin="round"><path d="M8 4v25h24"/><path d="M8 14l14 15" stroke-width="2"/></svg>Úhelník</label>
+<label><input type="radio" name="t" id="t-obj" value="obj"><svg viewBox="0 0 36 36" fill="none" stroke="#1f6fb8" stroke-width="4" stroke-linecap="round"><path d="M10 9a12 12 0 1 0 16 0M6 33h24"/></svg>Objímka</label>
+<label><input type="radio" name="t" id="t-jiny" value="jiny"><svg viewBox="0 0 36 36" fill="none" stroke="#1f6fb8" stroke-width="3" stroke-linecap="round"><path d="M12 13a6 6 0 1 1 8 6c-2 1-2 2-2 4M18 29v.5"/></svg>Jiný tvar</label></div></fieldset>
+<fieldset id="dims"><legend id="dl"></legend><div class="dim"><label><span id="la"></span><input id="a" type="number" inputmode="decimal" min="5" max="400" step="0.1"></label><label><span id="lb"></span><input id="b" type="number" inputmode="decimal" min="5" max="400" step="0.1"></label><label><span id="lc"></span><input id="h" type="number" inputmode="decimal" min="5" max="400" step="0.1"></label></div><p class="err" id="err" role="alert"></p></fieldset>
+<label class="ck" id="okab"><input type="checkbox" id="kabel"><span>Otvor pro kabel dole</span></label>
+<div class="two"><label>Upevnění<select id="upev"><option value="srouby">Šrouby</option><option value="paska">Oboustranná páska</option></select></label><label>Kde bude<select id="mat"><option value="PETG">Uvnitř</option><option value="ASA">Venku</option></select></label><label>Barva<select id="barva"><option>Bílá</option><option>Černá</option><option>Šedá</option></select></label></div>
+<p class="err" id="err2" role="alert"></p><button class="btn">Dokončit zadání</button><p class="hint">Tisknout začneme, až návrh schválíte.</p>
+<div id="hotovo" hidden><h3 id="hh"></h3><p id="kam"></p><pre id="txt"></pre><button type="button" class="btn" id="kop">Zkopírovat zadání</button><p class="hint">Fotku místa nebo zařízení pošlete na <a id="ml" target="_top" href="mailto:info@smart-switch.cz">info@smart-switch.cz</a>.</p></div>
+</form></div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),T=3,V=0.5;
+const D={kapsa:{l:['Šířka zařízení','Výška zařízení','Hloubka zařízení'],t:'Rozměry zařízení v mm',d:[120,80,25],n:'Kapsa'},uhel:{l:['Šířka','Výška','Vyložení'],t:'Rozměry úhelníku v mm',d:[40,60,60],n:'Úhelník'},obj:{l:['Průměr trubky','Šířka objímky'],t:'Rozměry v mm',d:[40,20],n:'Objímka'},jiny:{l:[],d:[],n:'Jiný tvar'}};
+let S={popis:'Držák na tablet ve stylu kapsy na zeď v kuchyni, 120 x 80 x 25 mm, kabel vede spodem.',t:'kapsa',v:{kapsa:[120,80,25],uhel:[40,60,60],obj:[40,20],jiny:[]},kabel:true,upev:'srouby',mat:'PETG',barva:'Bílá',ks:1};
+let ren,scene,cam,grp,yaw=.65,pit=.35;const box=$('c');
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true});box.append(ren.domElement);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,1,6000);scene.add(new THREE.HemisphereLight(0xffffff,0x8fa6bf,.75));const L=new THREE.DirectionalLight(0xffffff,.65);L.position.set(-2,3,4);scene.add(L)}catch(e){box.textContent='3D náhled se v tomto prohlížeči nezobrazí. Cena a poptávka fungují.'}
+const plate=(w,h,t,holes=[])=>{const s=new THREE.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();for(const[x,y]of holes){const p=new THREE.Path();p.absarc(x,y,2.2,0,Math.PI*2,true);s.holes.push(p)}return new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:20})};
+const outer=(t,v)=>t=='kapsa'?[v[0]+2*V+2*T,v[1]+T,v[2]+2*V+2*T]:t=='uhel'?[...v]:t=='obj'?[v[0]+2*T+30,v[0]+2*V+2*T+T,v[1]]:null;
+function build(){if(!ren)return;if(grp)scene.remove(grp);grp=new THREE.Group();scene.add(grp);if(S.t=='jiny'){draw();return}
+const v=S.v[S.t],m=new THREE.MeshLambertMaterial({color:{'Bílá':0xf7f9fc,'Černá':0x30353c,'Šedá':0x929ca8}[S.barva],side:2}),em=new THREE.LineBasicMaterial({color:S.barva=='Černá'?0x8a949f:0x37597c});
+const add=(g,x,y,z,rx=0,ry=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,30),em));grp.add(o)};
+const bx=(w,h,d,x,y,z)=>add(new THREE.BoxGeometry(w,h,d),x,y,z),sr=S.upev=='srouby';
+if(S.t=='kapsa'){const[W,H,Z]=outer('kapsa',v),hs=v[1]*.6,q=W>50?W/4:0;
+add(plate(W,H,T,sr?(q?[[-q,H*.28],[q,H*.28]]:[[0,H*.28],[0,-H*.15]]):[]),0,H/2,0);
+const kw=S.kabel?Math.min(16,W*.4):0;if(kw){const w=(W-kw)/2;for(const s of[-1,1])bx(w,T,Z-T,s*(kw/2+w/2),T/2,T+(Z-T)/2)}else bx(W,T,Z-T,0,T/2,T+(Z-T)/2);
+for(const s of[-1,1])bx(T,hs,Z-T,s*(W-T)/2,T+hs/2,T+(Z-T)/2);const hl=v[1]*.28;
+if(kw){const w=(W-2*T-kw)/2;for(const s of[-1,1])bx(w,hl,T,s*(kw/2+w/2),T+hl/2,Z-T/2)}else bx(W-2*T,hl,T,0,T+hl/2,Z-T/2);
+const g=new THREE.BoxGeometry(...v),o=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1f6fb8,transparent:true,opacity:.13,depthWrite:false}));o.position.set(0,T+v[1]/2,T+V+v[2]/2);o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x1f6fb8,transparent:true,opacity:.5})));grp.add(o)}
+else if(S.t=='uhel'){const[W,H,Z]=v,h=sr?[[0,H*.3],[0,0]]:[];add(plate(W,H,4,h),0,H/2,0);add(plate(W,Z-4,4,sr?[[0,0]]:[]),0,4,4+(Z-4)/2,Math.PI/2);
+const s=new THREE.Shape(),r=Math.min(H,Z)*.6;s.moveTo(0,0);s.lineTo(r,0);s.lineTo(0,r);s.closePath();for(const x of[-W/2,W/2-T])add(new THREE.ExtrudeGeometry(s,{depth:T,bevelEnabled:false}),x+T,4,4,0,-Math.PI/2)}
+else{const[d,w]=v,ri=d/2+V,ro=ri+T,a=Math.PI/2-.75,b=Math.PI/2+.75,s=new THREE.Shape();s.absarc(0,0,ro,b,a+Math.PI*2,false);s.absarc(0,0,ri,a+Math.PI*2,b,true);s.closePath();add(new THREE.ExtrudeGeometry(s,{depth:w,bevelEnabled:false,curveSegments:48}),0,ro+T-1,0);const W=d+2*T+30;add(plate(W,w,T,sr?[[-W/2+7,0],[W/2-7,0]]:[]),0,T,w/2,Math.PI/2)}
+draw()}
+function draw(){if(!ren)return;const w=box.clientWidth,h=Math.max(box.clientHeight,240);ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h);const s=new THREE.Box3().setFromObject(grp).getBoundingSphere(new THREE.Sphere());const c=s.center,r=(s.radius>0?s.radius:50)*1.12;cam.aspect=w/h;cam.updateProjectionMatrix();const k=r/Math.sin(cam.fov*Math.PI/360)/Math.min(1,w/h);cam.position.set(c.x+k*Math.sin(yaw)*Math.cos(pit),c.y+k*Math.sin(pit),c.z+k*Math.cos(yaw)*Math.cos(pit));cam.lookAt(c);ren.render(scene,cam)}
+let dr=null;box.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)});box.addEventListener('pointermove',e=>{if(!dr)return;yaw-=(e.clientX-dr[0])*.01;pit=Math.max(-.3,Math.min(1.4,pit+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY];draw()});for(const n of['pointerup','pointercancel'])box.addEventListener(n,()=>dr=null);
+const ro=new ResizeObserver(draw);ro.observe(box);const po=new ResizeObserver(()=>parent!==window&&parent.postMessage({drzakVyska:document.documentElement.scrollHeight},'*'));po.observe(document.body);
+const kc=n=>Math.round(n).toLocaleString('cs-CZ')+' Kč',mm=n=>String(Math.round(n*10)/10).replace('.',',');
+const ok=()=>S.t=='jiny'||S.v[S.t].every(x=>x>=5&&x<=400);
+const cena=()=>{if(S.t=='jiny')return{od:990};if(!ok())return null;const m=Math.max(...outer(S.t,S.v[S.t]));const z=m<=100?590:m<=180?990:m<=250?1490:0;return z?{z,c:z+(S.ks-1)*z*.3}:{ind:1}};
+function show(){const d=D[S.t],v=S.v[S.t];$('dims').hidden=S.t=='jiny';$('okab').hidden=S.t!='kapsa';$('dl').textContent=d.t||'';
+['a','b','h'].forEach((i,k)=>{const e=$(i);e.parentNode.hidden=k>=d.l.length;$(['la','lb','lc'][k]).textContent=d.l[k]||'';if(document.activeElement!==e)e.value=v[k]||''});
+$('err').textContent=ok()?'':'Zadejte rozměry od 5 do 400 mm.';
+const o=ok()&&outer(S.t,v);$('info').textContent=S.t=='jiny'?'Tvar navrhneme podle vašeho popisu a fotky.':o?'Vnější rozměry držáku asi '+o.map(mm).join(' × ')+' mm':'';
+const p=cena();$('cena').textContent=!p?'–':p.od?'od '+kc(p.od):p.ind?'Na dotaz':kc(p.c);$('cd').textContent=p&&p.z&&S.ks>1?'první '+kc(p.z)+', další po '+kc(p.z*.3):p&&p.ind?'Větší než 250 mm, navrhneme dělení na díly.':'';
+if(ok())build();$('hotovo').hidden=true}
+function fill(){for(const i of['popis','upev','mat','barva'])$(i).value=S[i];$('kabel').checked=S.kabel;$('t-'+S.t).checked=true;show()}
+function cti(){const s=S.popis.toLowerCase(),n=x=>parseFloat(x.replace(',','.'));let t=/trubk|rour|tyč|tyc|hadic/.test(s)?'obj':/úheln|uheln|polic|konzol/.test(s)?'uhel':/kaps|tablet|telefon|ovlada|krabi|displej|box/.test(s)?'kapsa':null,z=[];
+const j=/\d\s*cm/.test(s)&&!/\d\s*mm/.test(s)?10:1,r=s.match(/(\d+(?:[.,]\d+)?)\s*(?:mm|cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)(?:\s*(?:mm|cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?))?/),p=s.match(/(?:ø|průměr\w*|prumer\w*)\D{0,12}(\d+(?:[.,]\d+)?)/);
+if(t){if(t!=S.t){S.t=t;$('t-'+t).checked=true}z.push('tvar '+D[t].n)}
+if(p&&S.t=='obj'){S.v.obj[0]=n(p[1])*j;z.push('průměr '+mm(S.v.obj[0])+' mm')}else if(r&&S.t!='obj'&&S.t!='jiny'){r.slice(1).forEach((x,i)=>{if(x)S.v[S.t][i]=n(x)*j});z.push('rozměry')}
+if(/kabel/.test(s)&&S.t=='kapsa'){S.kabel=true;$('kabel').checked=true;z.push('otvor pro kabel')}if(/venk|zahrad|fasád|balk/.test(s)){S.mat='ASA';$('mat').value='ASA';S.am=1;z.push('materiál ven')}else if(S.am){S.am=0;S.mat='PETG';$('mat').value='PETG'}
+$('roz').textContent=z.length?'Z popisu jsme vyplnili: '+z.join(', ')+'. Zkontrolujte to.':'Napište i rozměry, třeba „120 × 80 × 25 mm“, a my je vyplníme.'}
+$('f').addEventListener('input',e=>{const i=e.target.id;if(i=='popis'){S.popis=e.target.value;cti()}else if(e.target.name=='t')S.t=e.target.value;else if(['a','b','h'].includes(i))S.v[S.t][['a','b','h'].indexOf(i)]=parseFloat(e.target.value)||0;else if(i=='kabel')S.kabel=e.target.checked;else if(i in S){S[i]=e.target.value;if(i=='mat')S.am=0}$('err2').textContent='';show()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const m=!ok()?'Doplňte rozměry držáku.':!S.popis.trim()?'Napište krátce, co má držák držet.':'';$('err2').textContent=m;if(m)return;
+const d=D[S.t];$('txt').textContent=['DRŽÁK NA MÍRU','Tvar: '+d.n,...d.l.map((l,i)=>l+': '+mm(S.v[S.t][i])+' mm'),...(S.t=='kapsa'?['Otvor pro kabel: '+(S.kabel?'ano':'ne')]:[]),'Upevnění: '+(S.upev=='srouby'?'šrouby':'oboustranná páska'),'Materiál: '+S.mat+', '+S.barva.toLowerCase(),'Popis: '+S.popis].join('\n');
+$('ml').href='mailto:info@smart-switch.cz?subject='+encodeURIComponent('Držák na míru')+'&body='+encodeURIComponent($('txt').textContent);{const p=cena(),z=p&&p.z,n=z==590?'Malý (do 100 mm)':z==990?'Střední (do 180 mm)':'Velký (do 250 mm)';$('hh').textContent=z?'Zadání je hotové':'Tenhle držák naceníme ručně';$('kam').textContent=z?'1. Zkopírujte zadání. 2. Nahoře u produktu vyberte velikost '+n+' a barvu '+S.barva.toLowerCase()+' a vložte ho do košíku. 3. Zadání vložte v objednávce do poznámky.':'Zkopírujte zadání a pošlete nám ho e-mailem. Ozveme se s cenou. Do košíku ho zatím nevkládejte.'}$('kop').textContent='Zkopírovat zadání';$('hotovo').hidden=false;$('hotovo').scrollIntoView({block:'nearest'})});
+$('kop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('kop').textContent='Zkopírováno'}catch(e){$('kop').textContent='Označte text a zkopírujte ho ručně'}});
+const start=d=>{if(d&&d.S)S=d.S;fill()},H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(()=>({S}));H&&H.ready?H.ready(start):start({});
+}</script></body></html>
